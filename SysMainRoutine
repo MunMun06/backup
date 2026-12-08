@@ -76,6 +76,15 @@ step 3 check
   cd share
   git add . & git commit & git push
 
+  try opening the password database
+  rm -rf par2/*
+  rm Passwords.kdbx.par2
+  par2 create -r200 Passwords.kdbx
+  mv *.par2 par2/ 
+  mv par2/Passwords.kdbx.par2 .
+
+  sync the .kdbx files with syncthing
+
 step 4 misc
 
 	df -h / (check the size of root)
@@ -125,11 +134,6 @@ Syncing password database in syncthing
 ├── Passwords.kdbx
 └── Passwords.kdbx.par2
 
-rm -rf par2/*
-rm Passwords.kdbx.par2
-par2 create -r200 Passwords.kdbx
-mv *.par2 par2/ 
-mv par2/Passwords.kdbx.par2 .
 
 par2 verify Passwords.kdbx.par2 par2/*
 par2 repair Passwords.kdbx.par2 par2/*
